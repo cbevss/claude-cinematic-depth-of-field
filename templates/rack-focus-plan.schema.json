@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rack focus plan",
+  "type": "object",
+  "required": ["fps", "lens_mm", "fstop", "sensor_width_mm", "width_px", "targets", "marks"],
+  "additionalProperties": false,
+  "properties": {
+    "fps": {"type": "number", "exclusiveMinimum": 0},
+    "lens_mm": {"type": "number", "exclusiveMinimum": 0},
+    "fstop": {"type": "number", "exclusiveMinimum": 0, "description": "f-number, not T-stop"},
+    "sensor_width_mm": {"type": "number", "exclusiveMinimum": 0},
+    "width_px": {"type": "number", "exclusiveMinimum": 0, "description": "delivered image width"},
+    "coc_px": {"type": "number", "exclusiveMinimum": 0, "description": "largest blur still called sharp"},
+    "model": {"enum": ["thin", "pinhole"]},
+    "overshoot": {"type": "number", "minimum": 0, "maximum": 0.2},
+    "targets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "anyOf": [{"required": ["distance_m"]}, {"required": ["object"]}],
+        "properties": {
+          "distance_m": {"type": "number", "exclusiveMinimum": 0},
+          "object": {"type": "string", "description": "Blender object measured on every frame"},
+          "offset_m": {"type": "number", "description": "added to the measured depth, negative = nearer"}
+        }
+      }
+    },
+    "marks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["frame", "target"],
+        "properties": {
+          "frame": {"type": "integer"},
+          "target": {"type": "string"},
+          "ease": {"enum": ["linear", "ease-in", "ease-out", "ease-in-out", "settle"]}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "fps": 24,
+  "lens_mm": 85,
+  "fstop": 2.0,
+  "sensor_width_mm": 36,
+  "width_px": 480,
+  "coc_px": 2,
+  "model": "thin",
+  "targets": {
+    "bottle": {"distance_m": 0.595, "object": "Label", "offset_m": -0.001},
+    "carton": {"distance_m": 0.998, "object": "Seal", "offset_m": -0.001}
+  },
+  "marks": [
+    {"frame": 1, "target": "bottle"},
+    {"frame": 10, "target": "bottle"},
+    {"frame": 23, "target": "carton", "ease": "settle"},
+    {"frame": 36, "target": "carton"}
+  ],
+  "overshoot": 0.04
+}

@@ -1,0 +1,15 @@
+{
+  "name": "depth-of-field-threejs-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node capture.mjs --out out"
+  },
+  "dependencies": {
+    "postprocessing": "6.39.6",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
